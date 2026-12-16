@@ -12,22 +12,6 @@ const error = {
 export const VoiceInputRpc = Rpc.define({
   id: "voice-input",
   methods: {
-    settings: {
-      input: {
-        type: "object",
-        properties: {},
-        additionalProperties: false,
-      },
-      output: {
-        type: "object",
-        properties: {
-          keybind: { type: "string" },
-          maxSeconds: { type: "number" },
-        },
-        required: ["keybind", "maxSeconds"],
-        additionalProperties: false,
-      },
-    },
     transcribe: {
       input: {
         type: "object",
@@ -80,9 +64,4 @@ export type VoiceInputResult = {
   readonly language?: string
   readonly duration?: number
   readonly warning?: string
-}
-
-export type VoiceInputUiSettings = {
-  readonly keybind: string
-  readonly maxSeconds: number
 }

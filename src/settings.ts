@@ -26,7 +26,9 @@ function stringOption(value: unknown): string | undefined {
 
 function positiveNumber(value: unknown, fallback: number): number {
   if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) return fallback
-  return Math.min(Math.trunc(value), MAX_SECONDS_LIMIT)
+  const seconds = Math.trunc(value)
+  if (seconds <= 0) return fallback
+  return Math.min(seconds, MAX_SECONDS_LIMIT)
 }
 
 /** Parse a `providerID/modelID` reference. The model ID may contain slashes. */

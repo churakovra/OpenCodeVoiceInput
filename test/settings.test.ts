@@ -53,6 +53,7 @@ describe("parseSettings", () => {
 
   test("ignores non-positive durations", () => {
     expect(parseSettings({ maxSeconds: 0 }).maxSeconds).toBe(DEFAULT_MAX_SECONDS)
+    expect(parseSettings({ maxSeconds: 0.5 }).maxSeconds).toBe(DEFAULT_MAX_SECONDS)
     expect(parseSettings({ maxSeconds: -3 }).maxSeconds).toBe(DEFAULT_MAX_SECONDS)
     expect(parseSettings({ maxSeconds: Number.NaN }).maxSeconds).toBe(DEFAULT_MAX_SECONDS)
   })

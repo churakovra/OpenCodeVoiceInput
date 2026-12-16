@@ -11,10 +11,6 @@ export default Plugin.define({
     const settings = parseSettings(ctx.options)
 
     const registration = await ctx.rpc.register(VoiceInputRpc, {
-      settings: async () => ({
-        keybind: settings.keybind,
-        maxSeconds: settings.maxSeconds,
-      }),
       transcribe: async (raw, context) => {
         const input = raw as VoiceInputRequest
         try {

@@ -3,6 +3,19 @@
   "version": "0.1.0",
   "private": true,
   "description": "Native voice input for the OpenCode TUI",
+  "license": "MIT",
+  "author": "churakovra",
+  "homepage": "https://github.com/churakovra/OpenCodeVoiceInput#readme",
+  "bugs": {
+    "url": "https://github.com/churakovra/OpenCodeVoiceInput/issues"
+  },
+  "keywords": [
+    "opencode",
+    "voice-input",
+    "speech-to-text",
+    "whisper",
+    "plugin"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/churakovra/OpenCodeVoiceInput.git"

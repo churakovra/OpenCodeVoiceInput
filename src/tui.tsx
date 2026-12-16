@@ -14,13 +14,8 @@ import {
   type RecordingSource,
 } from "./hold"
 import { deliverTranscript } from "./insert"
-import { VoiceInputRpc, type VoiceInputResult, type VoiceInputUiSettings } from "./rpc"
-import {
-  DEFAULT_KEYBIND,
-  DEFAULT_MAX_SECONDS,
-  formatDuration,
-  shouldAutoStop,
-} from "./settings"
+import { VoiceInputRpc, type VoiceInputResult } from "./rpc"
+import { formatDuration, parseSettings, shouldAutoStop } from "./settings"
 
 type State = "idle" | "recording" | "transcribing"
 
@@ -42,15 +37,7 @@ const HOLD_KITTY_FLAGS = OPENCODE_KITTY_FLAGS | KITTY_EVENT_TYPES
 export default Plugin.define({
   id: "voice-input-tui",
   async setup(context) {
-    let keybind = DEFAULT_KEYBIND
-    let maxSeconds = DEFAULT_MAX_SECONDS
-    try {
-      const remote = (await context.client.rpc(VoiceInputRpc).settings({})) as VoiceInputUiSettings
-      keybind = remote.keybind
-      maxSeconds = remote.maxSeconds
-    } catch {
-      // The server plugin may not be loaded yet; keep the local defaults.
-    }
+    const { keybind, maxSeconds } = parseSettings(context.options)
     const [state, setState] = createSignal<State>("idle")
     const [elapsed, setElapsed] = createSignal(0)
 
@@ -144,9 +131,9 @@ export default Plugin.define({
       if (state() !== "idle" || busy || disposed) return
       busy = true
       let stopImmediately = false
+      const path = join(tmpdir(), `opencode-voice-${crypto.randomUUID()}.wav`)
       try {
         recorderFailure = undefined
-        const path = join(tmpdir(), `opencode-voice-${crypto.randomUUID()}.wav`)
         const controller = new AbortController()
         const route = routeKey()
         const next = await ensureAudio().recordToFile(path, { channels: 1, signal: controller.signal })
@@ -185,6 +172,7 @@ export default Plugin.define({
           if (shouldAutoStop(seconds, maxSeconds)) void stop()
         }, 250)
       } catch (error) {
+        await unlink(path).catch(() => {})
         setState("idle")
         toast(recordingMessage(error), "error")
       } finally {

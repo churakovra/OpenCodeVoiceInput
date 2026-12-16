@@ -21,7 +21,7 @@ export function isLocalModel(ref: string): boolean {
 
 export function missingModelHint(model: string): string {
   if (model === DEFAULT_WHISPER_MODEL) {
-    return `Download it with "curl -L ${WHISPER_MODEL_URL} -o ${model}".`
+    return `Download it from ${WHISPER_MODEL_URL} and save it to ${model}.`
   }
   return "Check the whisperModel path (it must be absolute; `~` is not expanded) or download a GGML model — a multilingual one for non-English languages — from https://huggingface.co/ggerganov/whisper.cpp."
 }
@@ -29,7 +29,7 @@ export function missingModelHint(model: string): string {
 function processError(error: unknown, binary: string): string {
   const code = (error as NodeJS.ErrnoException | undefined)?.code
   if (code === "ENOENT") {
-    return `Local whisper is not installed (${binary}). Run "brew install whisper.cpp" or set whisperBinary.`
+    return `Local whisper is not installed (${binary}). Install whisper.cpp (for example, "brew install whisper.cpp" on macOS) or set whisperBinary.`
   }
   const message = error instanceof Error ? error.message : String(error)
   return `Local whisper failed: ${message}`
@@ -74,7 +74,7 @@ export async function transcribeLocal(
 
     await writeFile(wav, audio)
     const args = ["-m", model, "-f", wav, "-otxt", "-of", out, "-nt"]
-    if (options.language) args.push("-l", options.language)
+    args.push("-l", options.language?.trim() || "auto")
     try {
       await run(binary, args, signal)
     } catch (error) {

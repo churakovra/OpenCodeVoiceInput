@@ -94,17 +94,18 @@ describe("transcribeLocal", () => {
     expect(args.slice(languageIndex, languageIndex + 2)).toEqual(["-l", "ru"])
   })
 
-  test("omits the language flag when language is unset", async () => {
+  test("passes auto language detection when language is unset", async () => {
     const dir = await workspace()
     const model = join(dir, "model.bin")
     await writeFile(model, "")
     const capture = join(dir, "args.txt")
-    const binary = await fakeWhisper(dir, "Привет", capture)
+    const binary = await fakeWhisper(dir, "Hello", capture)
 
     await transcribeLocal(new Uint8Array([1]), { binary, model })
 
     const args = (await readFile(capture, "utf8")).trimEnd().split("\n")
-    expect(args).not.toContain("-l")
+    const languageIndex = args.indexOf("-l")
+    expect(args.slice(languageIndex, languageIndex + 2)).toEqual(["-l", "auto"])
   })
 
   test("reports a missing model with the configured path", async () => {
