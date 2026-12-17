@@ -5,9 +5,9 @@
   "description": "Native voice input for the OpenCode TUI",
   "license": "MIT",
   "author": "churakovra",
-  "homepage": "https://github.com/churakovra/OpenCodeVoiceInput#readme",
+  "homepage": "https://github.com/churakovra/opencode-voice-input#readme",
   "bugs": {
-    "url": "https://github.com/churakovra/OpenCodeVoiceInput/issues"
+    "url": "https://github.com/churakovra/opencode-voice-input/issues"
   },
   "keywords": [
     "opencode",
@@ -18,7 +18,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/churakovra/OpenCodeVoiceInput.git"
+    "url": "git+https://github.com/churakovra/opencode-voice-input.git"
   },
   "type": "module",
   "exports": {
